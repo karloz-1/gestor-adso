@@ -3,10 +3,12 @@
 namespace App\Providers;
 
 use App\Models\Aprendiz;
+use App\Models\User;
 use App\Policies\AprendizPolicy;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
+use Illuminate\Support\Facades\Gate;
 
-class AuthServiceProvider extends ServiceProvider
+class AppServiceProvider extends ServiceProvider
 {
     protected $policies = [
         Aprendiz::class => AprendizPolicy::class,
@@ -14,6 +16,6 @@ class AuthServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // La Policy queda registrada mediante $policies.
+        Gate::define('manage-users', fn(User $user) => $user->isAdmin());
     }
 }
